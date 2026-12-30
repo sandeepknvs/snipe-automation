@@ -1,24 +1,26 @@
 import {test, expect} from '../fixtures/app.fixture';
 
-test('standard user login and add to cart', async({inventoryPage, page, loginPage}) =>{
-    await loginPage.open();
-    await loginPage.login('standard_user', 'secret_sauce');
-    await expect(page).toHaveURL('https://www.saucedemo.com/inventory.html');
-    await inventoryPage.addToCart('Sauce Labs Backpack');
-    await expect(inventoryPage.cartBadge).toHaveText('1');
-    
+test.describe('Inventory Page',{tag: '@inventory'},() => {
+        test.beforeEach(async ({loginPage})=>{
+            await loginPage.open();
+            await loginPage.login('standard_user', 'secret_sauce')
+        });
 
-})
+        test('user can add backpack to cart', { tag: '@smoke' }, async ({ inventoryPage }) => {
+            await test.step('Add backpack', async () => {
+            await inventoryPage.addToCart('Sauce Labs Backpack');
+        });
 
-test('products show correct prices',async({inventoryPage, page, loginPage})=>{
-    await loginPage.open();
-    await loginPage.login('standard_user', 'secret_sauce');
-    await expect(page).toHaveURL('https://www.saucedemo.com/inventory.html');
+        await test.step('Verify cart count', async () => {
+        await expect(inventoryPage.cartBadge).toHaveText('1');
+    });
+  });
 
+        test('products show correct prices',{tag:'@price'},async({inventoryPage})=>{
+           await expect(inventoryPage.productPrice('Sauce Labs Backpack')).toHaveText('$29.99');
+           await expect(inventoryPage.productPrice('Sauce Labs Bike Light')).toHaveText('$9.99');
+        });
 
-    const price = await inventoryPage.productPrice('Sauce Labs Backpack').innerText();
-    await expect(inventoryPage.productPrice('Sauce Labs Backpack')).toHaveText('$29.99');
-    await expect(inventoryPage.productPrice('Sauce Labs Backpack')).toHaveText('$29.99');
+        
 
-    
-})
+});
