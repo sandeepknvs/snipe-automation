@@ -1,19 +1,17 @@
 import {type Locator, type Page} from '@playwright/test';   
+import { BasePage } from './base.page';
 
-export class InventoryPage {
+export class InventoryPage extends BasePage{
   // readonly: page, title, sortDropdown, cartBadge
-  readonly page: Page;
-  readonly title: Locator;
+  
   readonly sortDropdown: Locator;
-  readonly cartBadge: Locator;
-
+  readonly productNames: Locator;
 
   constructor(page: Page) {
     // LoginPage laage: this.____ = page.locator('...')
-    this.page = page;
-    this.title = page.getByText('Swag Labs');
+    super(page);
     this.sortDropdown = page.locator('[data-test="product-sort-container"]');
-    this.cartBadge = page.locator('[data-test="shopping-cart-link"]');
+    this.productNames = page.locator('[data-test="inventory-item-name"]');
   }
 
   productCard(name: string): Locator {

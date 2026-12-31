@@ -1,0 +1,9 @@
+import 'dotenv/config'
+
+export function getRequired(key: string): string{
+    const value = process.env[key];
+    if(!value){
+        throw new Error ('${key} not found in .env');
+    }
+    return value;
+}

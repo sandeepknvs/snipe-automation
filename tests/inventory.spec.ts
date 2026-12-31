@@ -1,5 +1,13 @@
 import {test, expect} from '../fixtures/app.fixture';
-
+const expectedProducts = [
+  'Sauce Labs Backpack',
+  'Sauce Labs Bike Light',
+  'Sauce Labs Bolt T-Shirt',
+   'Sauce Labs Fleece Jacket',
+    'Sauce Labs Onesie',
+    'Test.allTheThings() T-Shirt (Red)',
+  // read the other 4 from the site, in the same order
+];
 test.describe('Inventory Page',{tag: '@inventory'},() => {
         test.beforeEach(async ({loginPage})=>{
             await loginPage.open();
@@ -20,7 +28,9 @@ test.describe('Inventory Page',{tag: '@inventory'},() => {
            await expect(inventoryPage.productPrice('Sauce Labs Backpack')).toHaveText('$29.99');
            await expect(inventoryPage.productPrice('Sauce Labs Bike Light')).toHaveText('$9.99');
         });
-
+        test('shows all products',{tag:'@Products'},async({inventoryPage})=>{
+            await expect(inventoryPage.productNames).toHaveText(expectedProducts);
+        })
         
 
 });
